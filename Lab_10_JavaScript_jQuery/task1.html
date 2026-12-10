@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Information</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef4ff; margin: 0; padding: 40px 15px; }
+    .card { max-width: 520px; margin: auto; background: white; padding: 28px; border-radius: 14px; box-shadow: 0 5px 18px #0002; }
+    h1 { color: #174ea6; text-align: center; }
+    h2 { color: #333; border-bottom: 2px solid #dce7ff; padding-bottom: 8px; }
+    p { font-size: 17px; line-height: 1.7; }
+    strong { color: #174ea6; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Student Information</h1>
+    <div id="studentInfo"></div>
+  </div>
+
+  <script>
+    // Student information variables
+    let studentName = "MUHAMMAD USMAN FAREED";
+    let rollNumber = "2605252";
+    let department = "Computer Science";
+    let semester = "1st Semester";
+
+    // Display information using innerHTML
+    document.getElementById("studentInfo").innerHTML = `
+      <h2>Personal Details</h2>
+      <p><strong>Student Name:</strong> ${studentName}</p>
+      <p><strong>Roll Number:</strong> ${rollNumber}</p>
+      <p><strong>Department:</strong> ${department}</p>
+      <p><strong>Semester:</strong> ${semester}</p>
+    `;
+  </script>
+</body>
+</html>

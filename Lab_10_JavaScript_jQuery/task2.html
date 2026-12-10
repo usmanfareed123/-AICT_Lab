@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fff5eb; margin: 0; padding: 40px 15px; }
+    .card { max-width: 480px; margin: auto; background: white; padding: 28px; border-radius: 14px; text-align: center; box-shadow: 0 5px 18px #0002; }
+    h1 { color: #b45309; }
+    input, button { padding: 12px; font-size: 16px; border-radius: 7px; }
+    input { border: 1px solid #bbb; width: 70%; margin: 12px 0; }
+    button { border: 0; background: #ea580c; color: white; cursor: pointer; }
+    button:hover { background: #c2410c; }
+    #result { font-weight: bold; color: #166534; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Age Calculator</h1>
+    <p>Enter your birth year to calculate your age in 2026.</p>
+    <button onclick="calculateAge()">Calculate Age</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function calculateAge() {
+      // prompt() asks the user for their birth year
+      let birthYear = prompt("Please enter your birth year:");
+
+      // Stop if the user presses Cancel
+      if (birthYear === null || birthYear.trim() === "") {
+        document.getElementById("result").innerHTML = "Please enter a birth year.";
+        return;
+      }
+
+      birthYear = Number(birthYear);
+      const currentYear = 2026;
+
+      if (!Number.isInteger(birthYear) || birthYear < 1900 || birthYear > currentYear) {
+        document.getElementById("result").innerHTML = "Please enter a valid year between 1900 and 2026.";
+        return;
+      }
+
+      let age = currentYear - birthYear;
+      document.getElementById("result").innerHTML = "Your age in 2026 is " + age + " years.";
+    }
+  </script>
+</body>
+</html>
